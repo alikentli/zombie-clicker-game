@@ -1,0 +1,699 @@
+/* ============================================
+   ZOMBIE CLICKER - GENEL STİLLER
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Konteiner */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* ============================================
+   BAŞLIK
+   ============================================ */
+
+.header {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #0f3460 0%, #533483 100%);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    margin-bottom: 10px;
+}
+
+.title {
+    font-size: 3em;
+    font-weight: bold;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+    margin-bottom: 5px;
+    animation: glow 2s ease-in-out infinite;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    color: #00d4ff;
+    font-style: italic;
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 10px #ff006e, 3px 3px 6px rgba(0, 0, 0, 0.7); }
+    50% { text-shadow: 0 0 20px #00d4ff, 3px 3px 6px rgba(0, 0, 0, 0.7); }
+}
+
+/* ============================================
+   OYUN ALANI - ANA LAYOUT
+   ============================================ */
+
+.game-area {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+/* İstatistik Paneli */
+.stats-panel {
+    background: rgba(15, 52, 96, 0.9);
+    border: 2px solid #00d4ff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 212, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    border-left: 4px solid #00d4ff;
+}
+
+.stat-label {
+    font-size: 0.9em;
+    color: #b0b0b0;
+}
+
+.stat-value {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #00ff88;
+    text-shadow: 0 0 10px #00ff88;
+}
+
+.stat-value.gold {
+    color: #ffd700;
+    text-shadow: 0 0 10px #ffd700;
+}
+
+.stat-value.level {
+    color: #ff006e;
+    text-shadow: 0 0 10px #ff006e;
+}
+
+/* ============================================
+   ZOMBİ ALANI - MERKEZ
+   ============================================ */
+
+.zombie-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(15, 52, 96, 0.9), rgba(83, 52, 131, 0.9));
+    border: 3px solid #ff006e;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(255, 0, 110, 0.3), inset 0 0 30px rgba(0, 212, 255, 0.1);
+    min-height: 400px;
+}
+
+.zombie-container {
+    text-align: center;
+}
+
+.zombie-btn {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 4px solid #ff006e;
+    background: linear-gradient(135deg, #533483 0%, #0f3460 100%);
+    font-size: 80px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    box-shadow: 0 8px 32px rgba(255, 0, 110, 0.4);
+    position: relative;
+    overflow: hidden;
+    animation: breathe 2s ease-in-out infinite;
+}
+
+.zombie-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 48px rgba(255, 0, 110, 0.6);
+}
+
+.zombie-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 4px 16px rgba(255, 0, 110, 0.4);
+}
+
+@keyframes breathe {
+    0%, 100% { box-shadow: 0 8px 32px rgba(255, 0, 110, 0.4); }
+    50% { box-shadow: 0 12px 48px rgba(255, 0, 110, 0.6); }
+}
+
+.click-animation {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.zombie-health-bar {
+    width: 100%;
+    max-width: 250px;
+    height: 30px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #ff006e;
+    border-radius: 15px;
+    margin: 30px 0 15px 0;
+    overflow: hidden;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.health-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff88 0%, #00d4ff 100%);
+    width: 100%;
+    border-radius: 13px;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px #00ff88;
+}
+
+.zombie-text {
+    font-size: 1.1em;
+    color: #00ff88;
+    text-shadow: 0 0 5px #00ff88;
+}
+
+/* ============================================
+   YÜKSELTMELER PANELİ
+   ============================================ */
+
+.upgrades-panel {
+    background: rgba(15, 52, 96, 0.9);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(255, 215, 0, 0.2);
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.upgrades-panel h2 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px #ffd700;
+}
+
+.upgrades-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.upgrade-item {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #ffd700;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.upgrade-item:hover {
+    background: rgba(255, 215, 0, 0.1);
+    transform: translateX(5px);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.upgrade-item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: #666;
+}
+
+.upgrade-name {
+    font-weight: bold;
+    color: #ffd700;
+    font-size: 0.95em;
+}
+
+.upgrade-cost {
+    font-size: 0.85em;
+    color: #b0b0b0;
+}
+
+.upgrade-level {
+    font-size: 0.8em;
+    color: #00d4ff;
+}
+
+/* ============================================
+   SEKMELİ ARAYÜZ
+   ============================================ */
+
+.tabs-container {
+    display: flex;
+    gap: 10px;
+    background: rgba(15, 52, 96, 0.9);
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #533483;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px 20px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #b0b0b0;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.tab-btn:hover {
+    background: rgba(0, 212, 255, 0.1);
+    color: #00d4ff;
+}
+
+.tab-btn.active {
+    background: rgba(0, 212, 255, 0.2);
+    border-color: #00d4ff;
+    color: #00d4ff;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.tab-content {
+    display: none;
+    background: rgba(15, 52, 96, 0.9);
+    border: 2px solid #533483;
+    border-radius: 10px;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ============================================
+   TAB İÇERİKLERİ
+   ============================================ */
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.info-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #00d4ff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+.info-card h3 {
+    color: #00d4ff;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px #00d4ff;
+}
+
+.info-card p {
+    font-size: 1.5em;
+    color: #00ff88;
+    font-weight: bold;
+}
+
+.upgrades-full-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.upgrade-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upgrade-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(255, 215, 0, 0.3);
+}
+
+.upgrade-card:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.upgrade-card-title {
+    font-weight: bold;
+    color: #ffd700;
+    margin-bottom: 8px;
+}
+
+.upgrade-card-cost {
+    color: #b0b0b0;
+    font-size: 0.9em;
+    margin-bottom: 8px;
+}
+
+.upgrade-card-effect {
+    color: #00ff88;
+    font-size: 0.9em;
+}
+
+.buildings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.building-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #ff006e;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.building-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(255, 0, 110, 0.3);
+}
+
+.building-emoji {
+    font-size: 3em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.building-name {
+    font-weight: bold;
+    color: #ff006e;
+    margin-bottom: 8px;
+}
+
+.building-owned {
+    color: #00d4ff;
+    font-size: 0.9em;
+    margin-bottom: 8px;
+}
+
+.building-cost {
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid #ffd700;
+    border-radius: 5px;
+    padding: 8px;
+    color: #ffd700;
+    font-size: 0.9em;
+}
+
+.stats-detailed {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #00d4ff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+.stat-card h3 {
+    color: #00d4ff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px #00d4ff;
+}
+
+.stat-card p {
+    font-size: 2em;
+    color: #00ff88;
+    font-weight: bold;
+    text-shadow: 0 0 10px #00ff88;
+}
+
+/* ============================================
+   MOBİL UYUMLULUK
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .game-area {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .zombie-btn {
+        width: 150px;
+        height: 150px;
+        font-size: 60px;
+    }
+
+    .zombie-area {
+        min-height: 300px;
+        padding: 30px 20px;
+    }
+
+    .title {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 5px;
+        gap: 10px;
+    }
+
+    .header {
+        padding: 15px;
+        margin-bottom: 5px;
+    }
+
+    .title {
+        font-size: 1.5em;
+    }
+
+    .subtitle {
+        font-size: 0.95em;
+    }
+
+    .zombie-btn {
+        width: 120px;
+        height: 120px;
+        font-size: 50px;
+    }
+
+    .zombie-area {
+        min-height: 250px;
+        padding: 20px;
+    }
+
+    .stats-panel {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .upgrades-panel {
+        padding: 15px;
+        max-height: 300px;
+    }
+
+    .stat-item {
+        padding: 8px;
+        font-size: 0.9em;
+    }
+
+    .stat-value {
+        font-size: 1.2em;
+    }
+
+    .tabs-container {
+        padding: 8px;
+        gap: 5px;
+    }
+
+    .tab-btn {
+        min-width: 80px;
+        padding: 10px 12px;
+        font-size: 0.85em;
+    }
+
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .upgrades-full-list {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .buildings-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 5px;
+        gap: 8px;
+    }
+
+    .title {
+        font-size: 1.2em;
+    }
+
+    .subtitle {
+        font-size: 0.85em;
+    }
+
+    .zombie-btn {
+        width: 100px;
+        height: 100px;
+        font-size: 40px;
+    }
+
+    .zombie-area {
+        min-height: 200px;
+        padding: 15px;
+    }
+
+    .stat-value {
+        font-size: 1em;
+    }
+
+    .tabs-container {
+        padding: 5px;
+        gap: 3px;
+    }
+
+    .tab-btn {
+        min-width: 60px;
+        padding: 8px 8px;
+        font-size: 0.7em;
+    }
+
+    .upgrade-item {
+        padding: 10px;
+    }
+
+    .upgrade-name {
+        font-size: 0.85em;
+    }
+
+    .upgrade-cost {
+        font-size: 0.75em;
+    }
+}
+
+/* ============================================
+   KAYDIRMA STİLLERİ
+   ============================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.5);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 212, 255, 0.8);
+}
+
+/* ============================================
+   ANIMASYON VE EFEKTLER
+   ============================================ */
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+}
+
+.floating-damage {
+    position: fixed;
+    font-weight: bold;
+    font-size: 1.5em;
+    pointer-events: none;
+    animation: floatUp 1s ease-out forwards;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+}
+
+.damage-normal {
+    color: #00ff88;
+}
+
+.damage-critical {
+    color: #ff006e;
+    font-size: 1.8em;
+}
+
+.damage-gold {
+    color: #ffd700;
+    font-size: 1.6em;
+}
