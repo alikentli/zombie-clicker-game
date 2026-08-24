@@ -10,8 +10,24 @@
     <div class="container">
         <!-- Başlık -->
         <header class="header">
-            <h1 class="title">🧟 ZOMBIE CLICKER 🧟</h1>
+            <div class="header-top">
+                <h1 class="title">🧟 ZOMBIE CLICKER 🧟</h1>
+                <div class="header-controls">
+                    <button class="control-btn" id="settingsBtn" title="Ayarlar">⚙️</button>
+                    <button class="control-btn" id="achievementsBtn" title="Başarılar">🏆</button>
+                </div>
+            </div>
             <p class="subtitle">Zombileri Yok Et, İmparatorluk Kur!</p>
+            
+            <!-- Prestige Gösterimi -->
+            <div class="prestige-display" id="prestigeDisplay" style="display: none;">
+                <span class="prestige-badge">✨ Prestige <span id="prestigeLevel">0</span></span>
+            </div>
+
+            <!-- Boss Warning -->
+            <div class="boss-warning" id="bossWarning" style="display: none;">
+                <span class="boss-alert">🦹 BOSS YAKLAŞIYOR! 🦹</span>
+            </div>
         </header>
 
         <!-- Oyun Alanı -->
@@ -34,11 +50,27 @@
                     <span class="stat-label">Seviye:</span>
                     <span class="stat-value level" id="playerLevel">1</span>
                 </div>
+                <div class="stat-item" id="prestigeStatItem" style="display: none;">
+                    <span class="stat-label">Prestige:</span>
+                    <span class="stat-value prestige" id="prestigeStat">0</span>
+                </div>
             </div>
 
             <!-- Orta Panel - Zombi Tıklama -->
             <div class="zombie-area">
                 <div class="zombie-container">
+                    <!-- Boss Zombi -->
+                    <div id="bossContainer" class="boss-container" style="display: none;">
+                        <div class="boss-health-bar">
+                            <div class="boss-health-fill" id="bossHealthFill"></div>
+                        </div>
+                        <p class="boss-text">Boss Sağlık: <span id="bossHP">500</span>/<span id="bosMaxHP">500</span></p>
+                        <button class="boss-btn" id="bossBtn">
+                            <span class="boss-emoji">🦹</span>
+                        </button>
+                    </div>
+
+                    <!-- Normal Zombi -->
                     <button class="zombie-btn" id="zombieBtn">
                         <span class="zombie-emoji">🧟</span>
                         <span class="click-animation"></span>
@@ -64,7 +96,9 @@
             <button class="tab-btn active" data-tab="overview">📊 Özet</button>
             <button class="tab-btn" data-tab="upgrades">⚔️ Yükseltmeler</button>
             <button class="tab-btn" data-tab="buildings">🏗️ Binalar</button>
+            <button class="tab-btn" data-tab="quests">📋 Görevler</button>
             <button class="tab-btn" data-tab="stats">📈 İstatistikler</button>
+            <button class="tab-btn" data-tab="settings">⚙️ Ayarlar</button>
         </div>
 
         <!-- Tab İçeriği -->
@@ -82,6 +116,10 @@
                     <h3>💰 Gold Çarpanı</h3>
                     <p id="multiplierInfo">x1</p>
                 </div>
+                <div class="info-card">
+                    <h3>✨ Prestige Çarpanı</h3>
+                    <p id="prestigeMultiplierInfo">x1</p>
+                </div>
             </div>
         </div>
 
@@ -94,6 +132,15 @@
         <div class="tab-content" id="buildings-tab">
             <div class="buildings-grid" id="buildingsGrid">
                 <!-- Binalar buraya yüklenecek -->
+            </div>
+        </div>
+
+        <div class="tab-content" id="quests-tab">
+            <div class="quests-container">
+                <h3>📋 Günlük Görevler</h3>
+                <div class="quests-list" id="questsList">
+                    <!-- Görevler buraya yüklenecek -->
+                </div>
             </div>
         </div>
 
@@ -111,10 +158,87 @@
                     <h3>Oturumu Başlat</h3>
                     <p id="sessionTime">00:00:00</p>
                 </div>
+                <div class="stat-card">
+                    <h3>Prestige Seviyeleri</h3>
+                    <p id="prestigeStats">0</p>
+                </div>
+            </div>
+
+            <!-- Başarılar Listesi -->
+            <div class="achievements-section">
+                <h3>🏆 Başarılar</h3>
+                <div class="achievements-grid" id="achievementsGrid">
+                    <!-- Başarılar buraya yüklenecek -->
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="settings-tab">
+            <div class="settings-container">
+                <div class="settings-section">
+                    <h3>🎨 Tema Seçimi</h3>
+                    <div class="theme-buttons" id="themeButtons">
+                        <!-- Temalar buraya yüklenecek -->
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>🔊 Ses Ayarları</h3>
+                    <label class="settings-label">
+                        <input type="checkbox" id="soundToggle" checked>
+                        <span>Sesleri Aç/Kapat</span>
+                    </label>
+                    <div class="volume-control">
+                        <label>Ses Seviyesi:</label>
+                        <input type="range" id="volumeSlider" min="0" max="100" value="50">
+                        <span id="volumeValue">50%</span>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>⚡ Prestige Sistemi</h3>
+                    <div class="prestige-info" id="prestigeInfo">
+                        <!-- Prestige bilgisi buraya yüklenecek -->
+                    </div>
+                    <button class="prestige-btn" id="prestigeBtn" style="display: none;">
+                        ✨ PRESTİJE GEÇIŞ ✨
+                    </button>
+                </div>
+
+                <div class="settings-section">
+                    <h3>💾 Oyun Yönetimi</h3>
+                    <button class="game-control-btn" id="exportBtn">📥 Oyunu İndir</button>
+                    <button class="game-control-btn" id="importBtn">📤 Oyunu Yükle</button>
+                    <button class="game-control-btn danger" id="resetBtn">🔄 Oyunu Sıfırla</button>
+                </div>
             </div>
         </div>
     </div>
 
+    <!-- Modal - Ayarlar -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>⚙️ Oyun Ayarları</h2>
+            <!-- Ayarlar içeriği settings-tab'den yüklenecek -->
+        </div>
+    </div>
+
+    <!-- Modal - Başarılar -->
+    <div class="modal" id="achievementsModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>🏆 Başarılar</h2>
+            <div class="achievements-grid" id="achievementsModalGrid">
+                <!-- Başarılar buraya yüklenecek -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
     <script src="game.js"></script>
+    <script src="advanced-features.js"></script>
 </body>
 </html>
