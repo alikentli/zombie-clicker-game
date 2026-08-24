@@ -27,15 +27,21 @@ body {
 }
 
 /* ============================================
-   BAŞLIK
+   BAŞLIK VE KONTROLLER
    ============================================ */
 
 .header {
-    text-align: center;
     padding: 20px;
     background: linear-gradient(135deg, #0f3460 0%, #533483 100%);
     border-radius: 15px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    margin-bottom: 10px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 10px;
 }
 
@@ -45,17 +51,81 @@ body {
     text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
     margin-bottom: 5px;
     animation: glow 2s ease-in-out infinite;
+    flex: 1;
+    text-align: center;
 }
 
 .subtitle {
     font-size: 1.2em;
     color: #00d4ff;
     font-style: italic;
+    text-align: center;
+}
+
+.header-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.control-btn {
+    width: 45px;
+    height: 45px;
+    border: 2px solid #00d4ff;
+    background: rgba(0, 0, 0, 0.3);
+    color: #00d4ff;
+    font-size: 1.2em;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    background: rgba(0, 212, 255, 0.2);
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+}
+
+.prestige-display {
+    text-align: center;
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(255, 215, 0, 0.1);
+    border: 2px solid rgba(255, 215, 0, 0.5);
+    border-radius: 8px;
+}
+
+.prestige-badge {
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ffd700;
+    font-size: 1.1em;
+}
+
+.boss-warning {
+    text-align: center;
+    padding: 12px;
+    background: linear-gradient(135deg, rgba(255, 0, 110, 0.3), rgba(255, 100, 50, 0.3));
+    border: 2px solid #ff006e;
+    border-radius: 8px;
+    margin-top: 10px;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.boss-alert {
+    color: #ff006e;
+    font-weight: bold;
+    font-size: 1.1em;
+    text-shadow: 0 0 10px #ff006e;
 }
 
 @keyframes glow {
     0%, 100% { text-shadow: 0 0 10px #ff006e, 3px 3px 6px rgba(0, 0, 0, 0.7); }
     50% { text-shadow: 0 0 20px #00d4ff, 3px 3px 6px rgba(0, 0, 0, 0.7); }
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(255, 0, 110, 0.3); }
+    50% { box-shadow: 0 0 20px rgba(255, 0, 110, 0.6); }
 }
 
 /* ============================================
@@ -114,6 +184,11 @@ body {
     text-shadow: 0 0 10px #ff006e;
 }
 
+.stat-value.prestige {
+    color: #ffd700;
+    text-shadow: 0 0 10px #ffd700;
+}
+
 /* ============================================
    ZOMBİ ALANI - MERKEZ
    ============================================ */
@@ -129,12 +204,88 @@ body {
     padding: 40px;
     box-shadow: 0 8px 32px rgba(255, 0, 110, 0.3), inset 0 0 30px rgba(0, 212, 255, 0.1);
     min-height: 400px;
+    position: relative;
 }
 
 .zombie-container {
     text-align: center;
+    width: 100%;
 }
 
+/* Boss Container */
+.boss-container {
+    animation: bossAppear 0.5s ease-out;
+}
+
+@keyframes bossAppear {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.boss-health-bar {
+    width: 100%;
+    max-width: 300px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 3px solid #ff006e;
+    border-radius: 20px;
+    margin: 0 auto 15px;
+    overflow: hidden;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 0, 110, 0.4);
+}
+
+.boss-health-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff006e 0%, #ff1744 100%);
+    width: 100%;
+    border-radius: 17px;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 15px #ff006e;
+}
+
+.boss-btn {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 5px solid #ff006e;
+    background: linear-gradient(135deg, #4a0000 0%, #2a0000 100%);
+    font-size: 100px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    box-shadow: 0 12px 48px rgba(255, 0, 110, 0.6);
+    position: relative;
+    animation: bossBreathe 1.5s ease-in-out infinite;
+}
+
+.boss-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 16px 64px rgba(255, 0, 110, 0.8);
+}
+
+.boss-btn:active {
+    transform: scale(0.92);
+}
+
+@keyframes bossBreathe {
+    0%, 100% { box-shadow: 0 12px 48px rgba(255, 0, 110, 0.6); }
+    50% { box-shadow: 0 16px 64px rgba(255, 0, 110, 0.8); }
+}
+
+.boss-text {
+    font-size: 1.2em;
+    color: #ff006e;
+    text-shadow: 0 0 10px #ff006e;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Normal Zombie */
 .zombie-btn {
     width: 200px;
     height: 200px;
@@ -180,7 +331,7 @@ body {
     background: rgba(0, 0, 0, 0.5);
     border: 2px solid #ff006e;
     border-radius: 15px;
-    margin: 30px 0 15px 0;
+    margin: 30px auto 15px;
     overflow: hidden;
     box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
 }
@@ -280,14 +431,14 @@ body {
 
 .tab-btn {
     flex: 1;
-    min-width: 120px;
-    padding: 12px 20px;
+    min-width: 100px;
+    padding: 12px 15px;
     background: rgba(0, 0, 0, 0.3);
     color: #b0b0b0;
     border: 2px solid transparent;
     border-radius: 8px;
     cursor: pointer;
-    font-size: 1em;
+    font-size: 0.95em;
     transition: all 0.3s ease;
     font-weight: bold;
 }
@@ -444,10 +595,72 @@ body {
     font-size: 0.9em;
 }
 
+/* Görevler */
+.quests-container {
+    max-width: 100%;
+}
+
+.quests-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.quest-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #00d4ff;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+}
+
+.quest-icon {
+    font-size: 2em;
+    margin-bottom: 8px;
+}
+
+.quest-name {
+    font-weight: bold;
+    color: #00d4ff;
+    margin-bottom: 8px;
+}
+
+.quest-description {
+    font-size: 0.9em;
+    color: #b0b0b0;
+    margin-bottom: 10px;
+}
+
+.quest-progress {
+    width: 100%;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #00d4ff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.quest-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00d4ff 0%, #00ff88 100%);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.quest-reward {
+    font-size: 0.9em;
+    color: #ffd700;
+    font-weight: bold;
+}
+
+/* İstatistikler Detaylı */
 .stats-detailed {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 20px;
+    margin-bottom: 30px;
 }
 
 .stat-card {
@@ -472,6 +685,296 @@ body {
     text-shadow: 0 0 10px #00ff88;
 }
 
+/* Başarılar */
+.achievements-section {
+    margin-top: 30px;
+}
+
+.achievements-section h3 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px #ffd700;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.achievement-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.achievement-card.unlocked {
+    border-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.achievement-card.locked {
+    opacity: 0.5;
+    border-color: #666;
+}
+
+.achievement-icon {
+    font-size: 2.5em;
+    margin-bottom: 8px;
+}
+
+.achievement-name {
+    font-weight: bold;
+    color: #ffd700;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.achievement-description {
+    font-size: 0.75em;
+    color: #b0b0b0;
+}
+
+/* Ayarlar */
+.settings-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.settings-section {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #00d4ff;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.settings-section h3 {
+    color: #00d4ff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px #00d4ff;
+}
+
+.theme-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.theme-btn {
+    padding: 10px 15px;
+    border: 2px solid #ffd700;
+    background: rgba(0, 0, 0, 0.3);
+    color: #ffd700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.theme-btn:hover {
+    background: rgba(255, 215, 0, 0.1);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.theme-btn.active {
+    background: rgba(255, 215, 0, 0.2);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.settings-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.settings-label input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.volume-control label {
+    min-width: 80px;
+}
+
+.volume-control input {
+    flex: 1;
+    min-width: 100px;
+}
+
+.volume-control span {
+    min-width: 40px;
+    text-align: right;
+}
+
+.prestige-info {
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid #ffd700;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 15px;
+    color: #ffd700;
+    font-size: 0.95em;
+}
+
+.prestige-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+.prestige-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 24px rgba(255, 215, 0, 0.4);
+}
+
+.game-control-btn {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 2px solid #00d4ff;
+    background: rgba(0, 0, 0, 0.3);
+    color: #00d4ff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.game-control-btn:hover {
+    background: rgba(0, 212, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.game-control-btn.danger {
+    border-color: #ff006e;
+    color: #ff006e;
+}
+
+.game-control-btn.danger:hover {
+    background: rgba(255, 0, 110, 0.1);
+    box-shadow: 0 0 15px rgba(255, 0, 110, 0.3);
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #0f3460 0%, #533483 100%);
+    padding: 30px;
+    border: 3px solid #00d4ff;
+    border-radius: 15px;
+    max-width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 16px 64px rgba(0, 0, 0, 0.8);
+    animation: popIn 0.3s ease;
+}
+
+.modal-content h2 {
+    color: #00d4ff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #00d4ff;
+}
+
+.close {
+    color: #00d4ff;
+    float: right;
+    font-size: 2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close:hover,
+.close:focus {
+    color: #ff006e;
+    text-shadow: 0 0 10px #ff006e;
+}
+
+/* ============================================
+   BİLDİRİMLER
+   ============================================ */
+
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2000;
+    max-width: 400px;
+}
+
+.notification {
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #00d4ff;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+    color: #00d4ff;
+    animation: slideIn 0.3s ease;
+}
+
+.notification.success {
+    border-color: #00ff88;
+    color: #00ff88;
+}
+
+.notification.error {
+    border-color: #ff006e;
+    color: #ff006e;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
 /* ============================================
    MOBİL UYUMLULUK
    ============================================ */
@@ -488,6 +991,12 @@ body {
         font-size: 60px;
     }
 
+    .boss-btn {
+        width: 180px;
+        height: 180px;
+        font-size: 80px;
+    }
+
     .zombie-area {
         min-height: 300px;
         padding: 30px 20px;
@@ -495,6 +1004,11 @@ body {
 
     .title {
         font-size: 2em;
+    }
+
+    .header-top {
+        flex-direction: column;
+        gap: 10px;
     }
 }
 
@@ -521,6 +1035,12 @@ body {
         width: 120px;
         height: 120px;
         font-size: 50px;
+    }
+
+    .boss-btn {
+        width: 150px;
+        height: 150px;
+        font-size: 60px;
     }
 
     .zombie-area {
@@ -553,9 +1073,9 @@ body {
     }
 
     .tab-btn {
-        min-width: 80px;
-        padding: 10px 12px;
-        font-size: 0.85em;
+        min-width: 70px;
+        padding: 10px 8px;
+        font-size: 0.8em;
     }
 
     .overview-grid {
@@ -568,6 +1088,10 @@ body {
 
     .buildings-grid {
         grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+
+    .quests-list {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -585,10 +1109,22 @@ body {
         font-size: 0.85em;
     }
 
+    .control-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1em;
+    }
+
     .zombie-btn {
         width: 100px;
         height: 100px;
         font-size: 40px;
+    }
+
+    .boss-btn {
+        width: 120px;
+        height: 120px;
+        font-size: 50px;
     }
 
     .zombie-area {
@@ -606,9 +1142,9 @@ body {
     }
 
     .tab-btn {
-        min-width: 60px;
-        padding: 8px 8px;
-        font-size: 0.7em;
+        min-width: 50px;
+        padding: 8px 6px;
+        font-size: 0.65em;
     }
 
     .upgrade-item {
@@ -621,6 +1157,16 @@ body {
 
     .upgrade-cost {
         font-size: 0.75em;
+    }
+
+    .modal-content {
+        padding: 15px;
+        width: 95%;
+    }
+
+    .notification-container {
+        right: 5px;
+        max-width: calc(100% - 10px);
     }
 }
 
