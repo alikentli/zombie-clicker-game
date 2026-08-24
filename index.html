@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧟 Zombie Clicker - Apokaliptik Klik Oyunu</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Başlık -->
+        <header class="header">
+            <h1 class="title">🧟 ZOMBIE CLICKER 🧟</h1>
+            <p class="subtitle">Zombileri Yok Et, İmparatorluk Kur!</p>
+        </header>
+
+        <!-- Oyun Alanı -->
+        <main class="game-area">
+            <!-- Sol Panel - İstatistikler -->
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="stat-label">Zombi Öldürüldü:</span>
+                    <span class="stat-value" id="killCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Gold:</span>
+                    <span class="stat-value gold" id="goldCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">KPS (Zombi/sn):</span>
+                    <span class="stat-value" id="killsPerSecond">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Seviye:</span>
+                    <span class="stat-value level" id="playerLevel">1</span>
+                </div>
+            </div>
+
+            <!-- Orta Panel - Zombi Tıklama -->
+            <div class="zombie-area">
+                <div class="zombie-container">
+                    <button class="zombie-btn" id="zombieBtn">
+                        <span class="zombie-emoji">🧟</span>
+                        <span class="click-animation"></span>
+                    </button>
+                    <div class="zombie-health-bar">
+                        <div class="health-fill" id="healthFill"></div>
+                    </div>
+                    <p class="zombie-text" id="zombieText">Sağlık: <span id="zombieHP">100</span>/100</p>
+                </div>
+            </div>
+
+            <!-- Sağ Panel - Yükseltmeler -->
+            <div class="upgrades-panel">
+                <h2>⚔️ Yükseltmeler</h2>
+                <div class="upgrades-list" id="upgradesList">
+                    <!-- Yükseltmeler buraya yüklenecek -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Alt Panel - Sekmeler -->
+        <div class="tabs-container">
+            <button class="tab-btn active" data-tab="overview">📊 Özet</button>
+            <button class="tab-btn" data-tab="upgrades">⚔️ Yükseltmeler</button>
+            <button class="tab-btn" data-tab="buildings">🏗️ Binalar</button>
+            <button class="tab-btn" data-tab="stats">📈 İstatistikler</button>
+        </div>
+
+        <!-- Tab İçeriği -->
+        <div class="tab-content active" id="overview-tab">
+            <div class="overview-grid">
+                <div class="info-card">
+                    <h3>💪 Tık Gücü</h3>
+                    <p id="damageInfo">1 hasar/tık</p>
+                </div>
+                <div class="info-card">
+                    <h3>🔄 Otomatik Tık</h3>
+                    <p id="autoInfo">0 zombi/sn</p>
+                </div>
+                <div class="info-card">
+                    <h3>💰 Gold Çarpanı</h3>
+                    <p id="multiplierInfo">x1</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="upgrades-tab">
+            <div class="upgrades-full-list" id="upgradesFullList">
+                <!-- Tüm yükseltmeler buraya yüklenecek -->
+            </div>
+        </div>
+
+        <div class="tab-content" id="buildings-tab">
+            <div class="buildings-grid" id="buildingsGrid">
+                <!-- Binalar buraya yüklenecek -->
+            </div>
+        </div>
+
+        <div class="tab-content" id="stats-tab">
+            <div class="stats-detailed">
+                <div class="stat-card">
+                    <h3>Toplam Zombi Öldürüldü</h3>
+                    <p id="totalKills">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Toplam Gold Kazanıldı</h3>
+                    <p id="totalGold">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Oturumu Başlat</h3>
+                    <p id="sessionTime">00:00:00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
